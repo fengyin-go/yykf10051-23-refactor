@@ -75,5 +75,6 @@ npm run dev
 
 - 全部模块共享`frontend/src/views/WorkbenchView.vue|tsx`和一套资源路由。
 - 各模块的校验和状态流转位于对应的服务文件中。
+- 列表与导出的查询条件由领域服务按本模块字段统一生成（`query_conditions`），未定义的参数照原样忽略。
 - 列表接口统一返回 `{ items, total, page, size }`，动作接口统一返回 `{ ok, message }`。
 - 状态流转只允许在 `app/services` 里改，路由层不做业务判断。

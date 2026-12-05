@@ -1,6 +1,7 @@
-"""模块服务基类：共享查询、登记、动作和统计骨架，业务差异留在各模块文件。"""
+"""模块服务基类：共享查询条件生成、登记、动作和统计骨架，业务差异留在各模块文件。"""
 from __future__ import annotations
 
+from collections.abc import Mapping
 from typing import Any
 
 from app.store import store
@@ -15,6 +16,18 @@ class BaseModuleService:
     ACTION_RULES: dict[str, str] = {}
     NEGATIVE_ACTIONS: list[str] = []
     ACTION_HOLD = None
+
+    def query_conditions(self, params: Mapping[str, str]) -> dict[str, str]:
+        """生成一次检测查询的基础条件。
+
+        只采纳本模块 LIST_FIELDS 中定义的字段，未定义的条件照原样忽略；
+        每次调用都返回新的字典，列表与导出各自持有、可独立继续。
+        """
+        return {
+            key: value.strip()
+            for key, value in params.items()
+            if key in self.LIST_FIELDS and value.strip()
+        }
 
     def list_entries(
         self,
